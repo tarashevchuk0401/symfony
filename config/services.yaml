@@ -6,6 +6,7 @@
 parameters:
 
 services:
+
     # default configuration for services in *this* file
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
@@ -16,5 +17,9 @@ services:
     App\:
         resource: '../src/'
 
+    # Your service
+    App\EventListener\RequestLoggerListener:
+        tags:
+            - { name: kernel.event_listener, event: kernel.request }
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
